@@ -2,7 +2,7 @@ name: Blender development smoke test and private publishing verification
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/blender-development-smoke.yml']
+    paths: ['.github/workflows/blender-development-smoke.yml', 'tools/public_security_audit.py', 'SECURITY.md']
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,6 +16,16 @@ jobs:
     timeout-minutes: 15
     environment: asset-publishing
     steps:
+      - name: Checkout public development source only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Audit reachable Git history and public workflow security policy
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/public_security_audit.py
       - name: Install and verify Blender 4.5.3
         shell: bash
         run: |
@@ -109,11 +119,15 @@ jobs:
                       return r.read() if raw else json.load(r)
               except urllib.error.HTTPError as e:
                   raise RuntimeError("GitHub library request failed: HTTP "+str(e.code)) from None
+          audit=Path(os.environ["RUNNER_TEMP"])/"public-security-report.json"
+          report=json.loads(audit.read_text())
+          assert report["status"]=="pass" and report["source_commit"]==os.environ["GITHUB_SHA"]
+          (root/"public-security-report.json").write_bytes(audit.read_bytes())
           repo=api()
           assert repo["private"] is True and repo["full_name"]=="logical-ship-it/MetaLife-AssetLibrary" and repo["default_branch"]=="main"
           print("LIBRARY_AUTH_READ_OK")
           prefix="development_tests/blender/"+os.environ["GITHUB_RUN_ID"]+"-"+os.environ["GITHUB_RUN_ATTEMPT"]
-          for name in ("build.py","fixture.blend","fixture.glb","manifest.json"):
+          for name in ("build.py","fixture.blend","fixture.glb","manifest.json","public-security-report.json"):
               data=(root/name).read_bytes()
               assert 0<len(data)<2*1024*1024
               path=prefix+"/"+name
