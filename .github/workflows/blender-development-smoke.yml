@@ -1,0 +1,127 @@
+name: Blender development smoke test and private publishing verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/blender-development-smoke.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: blender-development-smoke
+  cancel-in-progress: false
+jobs:
+  development-smoke:
+    if: github.repository == 'logical-ship-it/MetaLife-BlenderPipeline' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: asset-publishing
+    steps:
+      - name: Install and verify Blender 4.5.3
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          archive=blender-4.5.3-linux-x64.tar.xz
+          get_release() {
+            local filename="$1" dest="$2" base
+            for base in https://mirror.blender.org/release/Blender4.5 https://download.blender.org/release/Blender4.5; do
+              if curl --fail --location --retry 1 --connect-timeout 15 --max-time 180 "$base/$filename" -o "$dest.tmp"; then
+                mv "$dest.tmp" "$dest"; return 0
+              fi
+              rm -f "$dest.tmp"
+            done
+            return 1
+          }
+          get_release "$archive" "$archive"
+          get_release blender-4.5.3.sha256 release.sha256
+          awk -v name="$archive" '$2==name || $2=="*"name {print}' release.sha256 > archive.sha256
+          test "$(wc -l < archive.sha256)" -eq 1
+          sha256sum -c archive.sha256
+          mkdir blender
+          tar -xJf "$archive" -C blender --strip-components=1
+          echo "BLENDER=$RUNNER_TEMP/blender/blender" >> "$GITHUB_ENV"
+          "$RUNNER_TEMP/blender/blender" --version
+      - name: Exercise native construction, export and reopening using a synthetic test object
+        shell: bash
+        run: |
+          set -euo pipefail
+          export SMOKE_DIR="$RUNNER_TEMP/blender-development-smoke"
+          mkdir "$SMOKE_DIR"
+          cat > "$SMOKE_DIR/build.py" <<'PY'
+          import bpy, os
+          from pathlib import Path
+          root=Path(os.environ["SMOKE_DIR"])
+          bpy.ops.wm.read_factory_settings(use_empty=True)
+          bpy.ops.mesh.primitive_cube_add(size=1)
+          obj=bpy.context.object
+          obj.name="SyntheticExportFixture"
+          bevel=obj.modifiers.new("DevelopmentBevel","BEVEL")
+          bevel.width=0.05
+          bevel.segments=3
+          bpy.ops.object.modifier_apply(modifier=bevel.name)
+          mat=bpy.data.materials.new("SyntheticTestMaterial")
+          mat.use_nodes=True
+          mat.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value=(0.18,0.35,0.55,1)
+          obj.data.materials.append(mat)
+          bpy.context.scene.unit_settings.system="METRIC"
+          bpy.ops.wm.save_as_mainfile(filepath=str(root/"fixture.blend"))
+          bpy.ops.export_scene.gltf(filepath=str(root/"fixture.glb"),export_format="GLB")
+          PY
+          "$BLENDER" --background --factory-startup --disable-autoexec --threads 2 --python-exit-code 1 --python "$SMOKE_DIR/build.py"
+          "$BLENDER" --background --factory-startup --disable-autoexec "$SMOKE_DIR/fixture.blend" --python-exit-code 1 --python-expr 'import bpy; assert bpy.data.objects.get("SyntheticExportFixture"); print("BLENDER_NATIVE_REOPEN_OK")'
+          python3 - <<'PY'
+          import os,struct,json,hashlib
+          from pathlib import Path
+          root=Path(os.environ["SMOKE_DIR"])
+          raw=(root/"fixture.glb").read_bytes()
+          assert struct.unpack_from("<4sII",raw)==(b"glTF",2,len(raw))
+          n,t=struct.unpack_from("<I4s",raw,12)
+          assert t==b"JSON"
+          g=json.loads(raw[20:20+n])
+          assert g.get("meshes") and g.get("materials")
+          files={}
+          for name in ("fixture.blend","fixture.glb","build.py"):
+              data=(root/name).read_bytes()
+              files[name]={"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest()}
+          (root/"manifest.json").write_text(json.dumps({"purpose":"synthetic Blender development test","production_approved":False,"unity_verified":False,"files":files},indent=2))
+          print("BLENDER_DEVELOPMENT_SMOKE_OK")
+          PY
+      - name: Verify restricted private library publication and independent readback
+        shell: bash
+        env:
+          LIBRARY_TOKEN: ${{ secrets.ASSET_LIBRARY_TOKEN }}
+        run: |
+          set -euo pipefail
+          set +x
+          test -n "$LIBRARY_TOKEN" || { echo "LIBRARY_SECRET_MISSING"; exit 1; }
+          python3 - <<'PY'
+          import os,json,base64,hashlib,urllib.request,urllib.error
+          from pathlib import Path
+          root=Path(os.environ["RUNNER_TEMP"])/"blender-development-smoke"
+          base="https://api.github.com/repos/logical-ship-it/MetaLife-AssetLibrary"
+          headers={"Authorization":"Bearer "+os.environ["LIBRARY_TOKEN"],"Accept":"application/vnd.github+json","User-Agent":"Blender-development-smoke","X-GitHub-Api-Version":"2022-11-28"}
+          def api(path="",payload=None,raw=False):
+              h=dict(headers)
+              if raw:h["Accept"]="application/vnd.github.raw+json"
+              req=urllib.request.Request(base+path,headers=h,data=None if payload is None else json.dumps(payload).encode(),method="GET" if payload is None else "PUT")
+              try:
+                  with urllib.request.urlopen(req,timeout=60) as r:
+                      return r.read() if raw else json.load(r)
+              except urllib.error.HTTPError as e:
+                  raise RuntimeError("GitHub library request failed: HTTP "+str(e.code)) from None
+          repo=api()
+          assert repo["private"] is True and repo["full_name"]=="logical-ship-it/MetaLife-AssetLibrary" and repo["default_branch"]=="main"
+          print("LIBRARY_AUTH_READ_OK")
+          prefix="development_tests/blender/"+os.environ["GITHUB_RUN_ID"]+"-"+os.environ["GITHUB_RUN_ATTEMPT"]
+          for name in ("build.py","fixture.blend","fixture.glb","manifest.json"):
+              data=(root/name).read_bytes()
+              assert 0<len(data)<2*1024*1024
+              path=prefix+"/"+name
+              response=api("/contents/"+path,{"message":"Record synthetic Blender development test "+name,"content":base64.b64encode(data).decode(),"branch":"main"})
+              sha=response["content"]["sha"]
+              assert hashlib.sha1(("blob "+str(len(data))+"\0").encode()+data).hexdigest()==sha
+              restored=api("/git/blobs/"+sha,raw=True)
+              assert restored==data
+              print("LIBRARY_SYNTHETIC_FILE_VERIFIED",name,len(data),hashlib.sha256(data).hexdigest())
+          print("LIBRARY_DEVELOPMENT_PUBLISH_READBACK_OK")
+          PY
