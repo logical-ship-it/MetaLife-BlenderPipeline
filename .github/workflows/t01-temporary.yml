@@ -1,0 +1,54 @@
+name: Temporary T01 production
+on:
+  push:
+    branches: [production/t01-temporary]
+    paths: ['.github/workflows/t01-temporary.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install and verify Blender 4.5.3
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          archive=blender-4.5.3-linux-x64.tar.xz
+          get_release() {
+            local filename="$1" dest="$2" base
+            for base in https://mirror.blender.org/release/Blender4.5 https://download.blender.org/release/Blender4.5; do
+              if curl --fail --location --retry 1 --connect-timeout 15 --max-time 180 "$base/$filename" -o "$dest.tmp"; then
+                mv "$dest.tmp" "$dest"; return 0
+              fi
+              rm -f "$dest.tmp"
+            done
+            return 1
+          }
+          get_release "$archive" "$archive"
+          get_release blender-4.5.3.sha256 release.sha256
+          awk -v name="$archive" '$2==name || $2=="*"name {print}' release.sha256 > archive.sha256
+          test "$(wc -l < archive.sha256)" -eq 1
+          sha256sum -c archive.sha256
+          mkdir blender
+          tar -xJf "$archive" -C blender --strip-components=1
+          echo "BLENDER=$RUNNER_TEMP/blender/blender" >> "$GITHUB_ENV"
+          "$RUNNER_TEMP/blender/blender" --version
+      - name: Construct actual batch and collect diagnostics
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p temporary/results
+          "$BLENDER" --background --factory-startup --disable-autoexec --threads 2 --python-exit-code 1 --python temporary/T01/build_batch.py -- temporary/T01/batch_recipe_candidate.json "$GITHUB_WORKSPACE/tools" "$GITHUB_WORKSPACE/temporary/results" 2>&1 | tee temporary/results/blender.log
+      - name: Save generated files for immediate transfer
+        if: always()
+        shell: bash
+        run: |
+          test -d temporary/results
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add temporary/results
+          git commit -m "Temporary production outputs and diagnostics"
+          git push origin HEAD:production/t01-temporary
