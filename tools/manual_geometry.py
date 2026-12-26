@@ -114,3 +114,58 @@ def textured_material(name, image_path, roughness=0.8, alpha=False):
         m.node_tree.links.new(t.outputs["Alpha"],p.inputs["Alpha"])
         m.surface_render_method="DITHERED"
     return m
+
+
+def tapered_segment(name, start, end, radius_start, radius_end, mat=None, vertices=16):
+    from mathutils import Vector
+    a,b=Vector(start),Vector(end)
+    d=b-a
+    if d.length<=0 or min(radius_start,radius_end)<0 or max(radius_start,radius_end)<=0:
+        raise ValueError("invalid tapered segment")
+    bpy.ops.mesh.primitive_cone_add(vertices=vertices,radius1=radius_start,radius2=radius_end,depth=d.length,location=(a+b)/2)
+    o=bpy.context.object
+    o.name=name
+    o.rotation_euler=d.to_track_quat("Z","Y").to_euler()
+    if mat: o.data.materials.append(mat)
+    return o
+
+def lathe(name, profile, segments=32, mat=None):
+    if segments<3 or len(profile)<2 or any(r<=0 for r,z in profile):
+        raise ValueError("invalid positive-radius profile")
+    if any(b[1]<=a[1] for a,b in zip(profile,profile[1:])):
+        raise ValueError("profile heights must increase")
+    verts=[(r*math.cos(2*math.pi*i/segments),r*math.sin(2*math.pi*i/segments),z) for r,z in profile for i in range(segments)]
+    faces=[(j*segments+i,j*segments+(i+1)%segments,(j+1)*segments+(i+1)%segments,(j+1)*segments+i) for j in range(len(profile)-1) for i in range(segments)]
+    faces.extend([tuple(reversed(range(segments))),tuple(range((len(profile)-1)*segments,len(profile)*segments))])
+    mesh=bpy.data.meshes.new(name)
+    mesh.from_pydata(verts,[],faces)
+    mesh.update()
+    o=bpy.data.objects.new(name,mesh)
+    bpy.context.collection.objects.link(o)
+    if mat: mesh.materials.append(mat)
+    return o
+
+def crossed_cards(name, width, height, mat=None, count=3):
+    if count<2: raise ValueError("at least two cards required")
+    result=[]
+    for i in range(count):
+        o=card(f"{name}_{i:02d}",width,height,mat)
+        o.rotation_euler.z=math.pi*i/count
+        result.append(o)
+    return result
+
+def mesh_component(name, vertices, faces, mat=None):
+    if not vertices or not faces or any(len(v)!=3 or not all(math.isfinite(x) for x in v) for v in vertices):
+        raise ValueError("invalid vertices or faces")
+    if any(len(f)<3 or len(set(f))!=len(f) or any(i<0 or i>=len(vertices) for i in f) for f in faces):
+        raise ValueError("invalid face indices")
+    mesh=bpy.data.meshes.new(name)
+    mesh.from_pydata(vertices,[],faces)
+    if mesh.validate(verbose=False):
+        bpy.data.meshes.remove(mesh)
+        raise ValueError("mesh required automatic correction")
+    mesh.update()
+    o=bpy.data.objects.new(name,mesh)
+    bpy.context.collection.objects.link(o)
+    if mat: mesh.materials.append(mat)
+    return o
