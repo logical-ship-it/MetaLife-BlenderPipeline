@@ -169,3 +169,65 @@ def mesh_component(name, vertices, faces, mat=None):
     bpy.context.collection.objects.link(o)
     if mat: mesh.materials.append(mat)
     return o
+
+
+def build_component(name, specification, materials):
+    """Build an independent component from explicit operations; fail closed."""
+    import inspect
+    constructors={f.__name__:f for f in (box,beam,card,surface,cylinder,gable_roof,plank_deck,rope_curve,tapered_segment,lathe,crossed_cards,mesh_component)}
+    if specification.get("adapter_spec"):
+        raise ValueError("Unresolved adapter: "+name)
+    params=specification.get("geometry_parameters")
+    if not isinstance(params,dict):
+        raise ValueError("Missing geometry: "+name)
+    operations=params.get("operations") if specification.get("constructor")=="component_operations" else [{"constructor":specification.get("constructor"),"parameters":params}]
+    if not isinstance(operations,list) or not operations:
+        raise ValueError("Empty operations: "+name)
+    prepared=[]
+    for i,op in enumerate(operations):
+        fn=constructors.get(op.get("constructor"))
+        if fn is None:
+            raise ValueError("Unsupported constructor: "+str(op.get("constructor")))
+        key=op.get("material") or specification.get("material")
+        if key not in materials:
+            raise ValueError("Missing material: "+str(key))
+        kwargs=dict(op["parameters"])
+        kwargs.update(name=f"{name}_{i:03d}",mat=materials[key])
+        inspect.signature(fn).bind(**kwargs)
+        prepared.append((fn,kwargs))
+    result=[]
+    before=set(bpy.data.objects)
+    try:
+        for fn,kwargs in prepared:
+            output=fn(**kwargs)
+            result.extend(output if isinstance(output,list) else [output])
+        if not result:
+            raise ValueError("No generated objects")
+        return result
+    except Exception:
+        for obj in list(bpy.data.objects):
+            if obj not in before:
+                bpy.data.objects.remove(obj,do_unlink=True)
+        raise
+
+def alpha_foliage(name, image_path, width, height, count=3):
+    """Requires a real authored alpha texture; no placeholder fallback."""
+    mat=textured_material(name+"_material",image_path,alpha=True)
+    return crossed_cards(name,width,height,mat,count)
+
+def sprite_sequence(name, image_paths, width, height, fps, loop=True):
+    """Create a camera-facing card source with an explicit image sequence."""
+    import os
+    if not image_paths or fps<=0 or any(not os.path.isfile(p) for p in image_paths):
+        raise ValueError("Missing sprite frames or invalid frame rate")
+    mat=textured_material(name+"_material",image_paths[0],alpha=True)
+    node=next(n for n in mat.node_tree.nodes if n.type=="TEX_IMAGE")
+    node.image.source="SEQUENCE"
+    node.image_user.frame_duration=len(image_paths)
+    node.image_user.use_cyclic=loop
+    node.image_user.use_auto_refresh=True
+    obj=card(name,width,height,mat)
+    obj["sequence_fps"]=fps
+    obj["sequence_frames"]=len(image_paths)
+    obj["sequence_requires_contiguous_filenames"]=True
+    return obj
