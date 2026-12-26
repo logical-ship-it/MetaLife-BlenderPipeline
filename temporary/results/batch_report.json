@@ -1,0 +1,1956 @@
+[
+  {
+    "id": "T01.001",
+    "components": [
+      {
+        "id": "T01.001.C1",
+        "status": "geometry_generated",
+        "objects": 4
+      },
+      {
+        "id": "T01.001.C2",
+        "status": "geometry_generated",
+        "objects": 10
+      },
+      {
+        "id": "T01.001.C3",
+        "status": "geometry_generated",
+        "objects": 3
+      },
+      {
+        "id": "T01.001.C4",
+        "status": "geometry_generated",
+        "objects": 10
+      },
+      {
+        "id": "T01.001.C5",
+        "status": "geometry_generated",
+        "objects": 12
+      },
+      {
+        "id": "T01.001.C6",
+        "status": "geometry_generated",
+        "objects": 4
+      }
+    ],
+    "generated_components": 6,
+    "required_components": 6,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation"
+    ]
+  },
+  {
+    "id": "T01.002",
+    "components": [
+      {
+        "id": "T01.002.C1",
+        "status": "geometry_generated",
+        "objects": 4
+      },
+      {
+        "id": "T01.002.C2",
+        "status": "geometry_generated",
+        "objects": 10
+      },
+      {
+        "id": "T01.002.C3",
+        "status": "geometry_generated",
+        "objects": 1
+      },
+      {
+        "id": "T01.002.C4",
+        "status": "geometry_generated",
+        "objects": 25
+      },
+      {
+        "id": "T01.002.C5",
+        "status": "geometry_generated",
+        "objects": 12
+      },
+      {
+        "id": "T01.002.C6",
+        "status": "geometry_generated",
+        "objects": 2
+      }
+    ],
+    "generated_components": 6,
+    "required_components": 6,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation"
+    ]
+  },
+  {
+    "id": "T01.003",
+    "components": [
+      {
+        "id": "T01.003.C1",
+        "status": "geometry_generated",
+        "objects": 25
+      },
+      {
+        "id": "T01.003.C2",
+        "status": "geometry_generated",
+        "objects": 4
+      },
+      {
+        "id": "T01.003.C3",
+        "status": "geometry_generated",
+        "objects": 8
+      },
+      {
+        "id": "T01.003.C4",
+        "status": "geometry_generated",
+        "objects": 3
+      },
+      {
+        "id": "T01.003.C5",
+        "status": "geometry_generated",
+        "objects": 9
+      }
+    ],
+    "generated_components": 5,
+    "required_components": 5,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation"
+    ]
+  },
+  {
+    "id": "T01.004",
+    "components": [
+      {
+        "id": "T01.004.C1",
+        "status": "geometry_generated",
+        "objects": 25
+      },
+      {
+        "id": "T01.004.C2",
+        "status": "geometry_generated",
+        "objects": 10
+      },
+      {
+        "id": "T01.004.C3",
+        "status": "geometry_generated",
+        "objects": 2
+      },
+      {
+        "id": "T01.004.C4",
+        "status": "geometry_generated",
+        "objects": 2
+      },
+      {
+        "id": "T01.004.C5",
+        "status": "geometry_generated",
+        "objects": 1
+      },
+      {
+        "id": "T01.004.C6",
+        "status": "geometry_generated",
+        "objects": 2
+      }
+    ],
+    "generated_components": 6,
+    "required_components": 6,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation"
+    ]
+  },
+  {
+    "id": "T01.005",
+    "components": [
+      {
+        "id": "T01.005.C1",
+        "status": "geometry_generated",
+        "objects": 25
+      },
+      {
+        "id": "T01.005.C2",
+        "status": "geometry_generated",
+        "objects": 1
+      },
+      {
+        "id": "T01.005.C3",
+        "status": "geometry_generated",
+        "objects": 1
+      },
+      {
+        "id": "T01.005.C4",
+        "status": "geometry_generated",
+        "objects": 1
+      },
+      {
+        "id": "T01.005.C5",
+        "status": "geometry_generated",
+        "objects": 12
+      },
+      {
+        "id": "T01.005.C6",
+        "status": "geometry_generated",
+        "objects": 1
+      }
+    ],
+    "generated_components": 6,
+    "required_components": 6,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation"
+    ]
+  },
+  {
+    "id": "T01.006",
+    "components": [
+      {
+        "id": "T01.006.C1",
+        "status": "geometry_generated",
+        "objects": 4
+      },
+      {
+        "id": "T01.006.C2",
+        "status": "geometry_generated",
+        "objects": 10
+      },
+      {
+        "id": "T01.006.C3",
+        "status": "geometry_generated",
+        "objects": 1
+      },
+      {
+        "id": "T01.006.C4",
+        "status": "geometry_generated",
+        "objects": 2
+      },
+      {
+        "id": "T01.006.C5",
+        "status": "geometry_generated",
+        "objects": 9
+      }
+    ],
+    "generated_components": 5,
+    "required_components": 5,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation"
+    ]
+  },
+  {
+    "id": "T01.007",
+    "components": [
+      {
+        "id": "T01.007.C1",
+        "status": "geometry_generated",
+        "objects": 34
+      },
+      {
+        "id": "T01.007.C2",
+        "status": "geometry_generated",
+        "objects": 10
+      },
+      {
+        "id": "T01.007.C3",
+        "status": "geometry_generated",
+        "objects": 3
+      },
+      {
+        "id": "T01.007.C4",
+        "status": "geometry_generated",
+        "objects": 9
+      },
+      {
+        "id": "T01.007.C5",
+        "status": "geometry_generated",
+        "objects": 4
+      },
+      {
+        "id": "T01.007.C6",
+        "status": "geometry_generated",
+        "objects": 12
+      }
+    ],
+    "generated_components": 6,
+    "required_components": 6,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation"
+    ]
+  },
+  {
+    "id": "T01.008",
+    "components": [
+      {
+        "id": "T01.008.C1",
+        "status": "geometry_generated",
+        "objects": 4
+      },
+      {
+        "id": "T01.008.C2",
+        "status": "geometry_generated",
+        "objects": 10
+      },
+      {
+        "id": "T01.008.C3",
+        "status": "geometry_generated",
+        "objects": 1
+      },
+      {
+        "id": "T01.008.C4",
+        "status": "geometry_generated",
+        "objects": 21
+      },
+      {
+        "id": "T01.008.C5",
+        "status": "geometry_generated",
+        "objects": 2
+      }
+    ],
+    "generated_components": 5,
+    "required_components": 5,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation"
+    ]
+  },
+  {
+    "id": "T01.009",
+    "components": [
+      {
+        "id": "T01.009.C1",
+        "status": "geometry_generated",
+        "objects": 4
+      },
+      {
+        "id": "T01.009.C2",
+        "status": "geometry_generated",
+        "objects": 10
+      },
+      {
+        "id": "T01.009.C3",
+        "status": "geometry_generated",
+        "objects": 1
+      },
+      {
+        "id": "T01.009.C4",
+        "status": "geometry_generated",
+        "objects": 17
+      },
+      {
+        "id": "T01.009.C5",
+        "status": "geometry_generated",
+        "objects": 2
+      }
+    ],
+    "generated_components": 5,
+    "required_components": 5,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation"
+    ]
+  },
+  {
+    "id": "T01.010",
+    "components": [
+      {
+        "id": "T01.010.C1",
+        "status": "geometry_generated",
+        "objects": 4
+      },
+      {
+        "id": "T01.010.C2",
+        "status": "geometry_generated",
+        "objects": 6
+      },
+      {
+        "id": "T01.010.C3",
+        "status": "geometry_generated",
+        "objects": 11
+      },
+      {
+        "id": "T01.010.C4",
+        "status": "geometry_generated",
+        "objects": 19
+      },
+      {
+        "id": "T01.010.C5",
+        "status": "geometry_generated",
+        "objects": 1
+      },
+      {
+        "id": "T01.010.C6",
+        "status": "geometry_generated",
+        "objects": 2
+      }
+    ],
+    "generated_components": 6,
+    "required_components": 6,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation"
+    ]
+  },
+  {
+    "id": "T01.011",
+    "components": [
+      {
+        "id": "T01.011.C1",
+        "status": "geometry_generated",
+        "objects": 19
+      },
+      {
+        "id": "T01.011.C2",
+        "status": "geometry_generated",
+        "objects": 4
+      },
+      {
+        "id": "T01.011.C3",
+        "status": "geometry_generated",
+        "objects": 2
+      }
+    ],
+    "generated_components": 3,
+    "required_components": 3,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation"
+    ]
+  },
+  {
+    "id": "T01.012",
+    "components": [
+      {
+        "id": "T01.012.C1",
+        "status": "geometry_generated",
+        "objects": 10
+      },
+      {
+        "id": "T01.012.C2",
+        "status": "geometry_generated",
+        "objects": 2
+      },
+      {
+        "id": "T01.012.C3",
+        "status": "geometry_generated",
+        "objects": 4
+      }
+    ],
+    "generated_components": 3,
+    "required_components": 3,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation"
+    ]
+  },
+  {
+    "id": "T01.013",
+    "components": [
+      {
+        "id": "T01.013.C1",
+        "status": "geometry_generated",
+        "objects": 21
+      },
+      {
+        "id": "T01.013.C2",
+        "status": "geometry_generated",
+        "objects": 2
+      },
+      {
+        "id": "T01.013.C3",
+        "status": "geometry_generated",
+        "objects": 4
+      }
+    ],
+    "generated_components": 3,
+    "required_components": 3,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation"
+    ]
+  },
+  {
+    "id": "T01.014",
+    "components": [
+      {
+        "id": "T01.014.C1",
+        "status": "geometry_generated",
+        "objects": 28
+      },
+      {
+        "id": "T01.014.C2",
+        "status": "geometry_generated",
+        "objects": 2
+      },
+      {
+        "id": "T01.014.C3",
+        "status": "geometry_generated",
+        "objects": 4
+      }
+    ],
+    "generated_components": 3,
+    "required_components": 3,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation"
+    ]
+  },
+  {
+    "id": "T01.015",
+    "components": [
+      {
+        "id": "T01.015.C1",
+        "status": "geometry_generated",
+        "objects": 35
+      },
+      {
+        "id": "T01.015.C2",
+        "status": "geometry_generated",
+        "objects": 2
+      },
+      {
+        "id": "T01.015.C3",
+        "status": "geometry_generated",
+        "objects": 4
+      }
+    ],
+    "generated_components": 3,
+    "required_components": 3,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation"
+    ]
+  },
+  {
+    "id": "T01.016",
+    "components": [
+      {
+        "id": "T01.016.C1",
+        "status": "geometry_generated",
+        "objects": 10
+      },
+      {
+        "id": "T01.016.C2",
+        "status": "geometry_generated",
+        "objects": 2
+      },
+      {
+        "id": "T01.016.C3",
+        "status": "geometry_generated",
+        "objects": 20
+      },
+      {
+        "id": "T01.016.C4",
+        "status": "geometry_generated",
+        "objects": 4
+      }
+    ],
+    "generated_components": 4,
+    "required_components": 4,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation"
+    ]
+  },
+  {
+    "id": "T01.017",
+    "components": [
+      {
+        "id": "T01.017.C1",
+        "status": "geometry_generated",
+        "objects": 37
+      },
+      {
+        "id": "T01.017.C2",
+        "status": "geometry_generated",
+        "objects": 2
+      },
+      {
+        "id": "T01.017.C3",
+        "status": "geometry_generated",
+        "objects": 20
+      }
+    ],
+    "generated_components": 3,
+    "required_components": 3,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation"
+    ]
+  },
+  {
+    "id": "T01.018",
+    "components": [
+      {
+        "id": "T01.018.C1",
+        "status": "geometry_generated",
+        "objects": 37
+      },
+      {
+        "id": "T01.018.C2",
+        "status": "geometry_generated",
+        "objects": 2
+      },
+      {
+        "id": "T01.018.C3",
+        "status": "geometry_generated",
+        "objects": 4
+      }
+    ],
+    "generated_components": 3,
+    "required_components": 3,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation"
+    ]
+  },
+  {
+    "id": "T01.019",
+    "components": [
+      {
+        "id": "T01.019.C1",
+        "status": "geometry_generated",
+        "objects": 9
+      },
+      {
+        "id": "T01.019.C2",
+        "status": "geometry_generated",
+        "objects": 2
+      },
+      {
+        "id": "T01.019.C3",
+        "status": "geometry_generated",
+        "objects": 20
+      }
+    ],
+    "generated_components": 3,
+    "required_components": 3,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation"
+    ]
+  },
+  {
+    "id": "T01.020",
+    "components": [
+      {
+        "id": "T01.020.C1",
+        "status": "geometry_generated",
+        "objects": 19
+      },
+      {
+        "id": "T01.020.C2",
+        "status": "geometry_generated",
+        "objects": 2
+      },
+      {
+        "id": "T01.020.C3",
+        "status": "geometry_generated",
+        "objects": 20
+      }
+    ],
+    "generated_components": 3,
+    "required_components": 3,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation"
+    ]
+  },
+  {
+    "id": "T01.021",
+    "components": [
+      {
+        "id": "T01.021.C1",
+        "status": "geometry_generated",
+        "objects": 4
+      },
+      {
+        "id": "T01.021.C2",
+        "status": "geometry_generated",
+        "objects": 2
+      }
+    ],
+    "generated_components": 2,
+    "required_components": 2,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation"
+    ]
+  },
+  {
+    "id": "T01.022",
+    "components": [
+      {
+        "id": "T01.022.C1",
+        "status": "geometry_generated",
+        "objects": 4
+      },
+      {
+        "id": "T01.022.C2",
+        "status": "geometry_generated",
+        "objects": 2
+      }
+    ],
+    "generated_components": 2,
+    "required_components": 2,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation"
+    ]
+  },
+  {
+    "id": "T01.023",
+    "components": [
+      {
+        "id": "T01.023.C1",
+        "status": "geometry_generated",
+        "objects": 22
+      },
+      {
+        "id": "T01.023.C2",
+        "status": "geometry_generated",
+        "objects": 2
+      }
+    ],
+    "generated_components": 2,
+    "required_components": 2,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation"
+    ]
+  },
+  {
+    "id": "T01.024",
+    "components": [
+      {
+        "id": "T01.024.C1",
+        "status": "geometry_generated",
+        "objects": 4
+      },
+      {
+        "id": "T01.024.C2",
+        "status": "geometry_generated",
+        "objects": 2
+      },
+      {
+        "id": "T01.024.C3",
+        "status": "geometry_generated",
+        "objects": 2
+      },
+      {
+        "id": "T01.024.C4",
+        "status": "geometry_generated",
+        "objects": 1
+      }
+    ],
+    "generated_components": 4,
+    "required_components": 4,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation"
+    ]
+  },
+  {
+    "id": "T01.025",
+    "components": [
+      {
+        "id": "T01.025.C1",
+        "status": "geometry_generated",
+        "objects": 14
+      },
+      {
+        "id": "T01.025.C2",
+        "status": "geometry_generated",
+        "objects": 4
+      },
+      {
+        "id": "T01.025.C3",
+        "status": "geometry_generated",
+        "objects": 2
+      },
+      {
+        "id": "T01.025.C4",
+        "status": "geometry_generated",
+        "objects": 2
+      }
+    ],
+    "generated_components": 4,
+    "required_components": 4,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation"
+    ]
+  },
+  {
+    "id": "T01.026",
+    "components": [
+      {
+        "id": "T01.026.C1",
+        "status": "geometry_generated",
+        "objects": 4
+      },
+      {
+        "id": "T01.026.C2",
+        "status": "geometry_generated",
+        "objects": 8
+      },
+      {
+        "id": "T01.026.C3",
+        "status": "geometry_generated",
+        "objects": 3
+      },
+      {
+        "id": "T01.026.C4",
+        "status": "geometry_generated",
+        "objects": 9
+      }
+    ],
+    "generated_components": 4,
+    "required_components": 4,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation"
+    ]
+  },
+  {
+    "id": "T01.027",
+    "components": [
+      {
+        "id": "T01.027.C1",
+        "status": "geometry_generated",
+        "objects": 1
+      },
+      {
+        "id": "T01.027.C2",
+        "status": "geometry_generated",
+        "objects": 20
+      },
+      {
+        "id": "T01.027.C3",
+        "status": "geometry_generated",
+        "objects": 1
+      },
+      {
+        "id": "T01.027.C4",
+        "status": "geometry_generated",
+        "objects": 2
+      }
+    ],
+    "generated_components": 4,
+    "required_components": 4,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation",
+      "action_implementation"
+    ]
+  },
+  {
+    "id": "T01.028",
+    "components": [
+      {
+        "id": "T01.028.C1",
+        "status": "geometry_generated",
+        "objects": 3
+      },
+      {
+        "id": "T01.028.C2",
+        "status": "geometry_generated",
+        "objects": 1
+      }
+    ],
+    "generated_components": 2,
+    "required_components": 2,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation"
+    ]
+  },
+  {
+    "id": "T01.029",
+    "components": [
+      {
+        "id": "T01.029.C1",
+        "status": "geometry_generated",
+        "objects": 3
+      },
+      {
+        "id": "T01.029.C2",
+        "status": "geometry_generated",
+        "objects": 6
+      },
+      {
+        "id": "T01.029.C3",
+        "status": "blocked",
+        "error": "Unresolved adapter: T01.029.C3"
+      }
+    ],
+    "generated_components": 2,
+    "required_components": 3,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation",
+      "missing_resource_files"
+    ]
+  },
+  {
+    "id": "T01.030",
+    "components": [
+      {
+        "id": "T01.030.C1",
+        "status": "geometry_generated",
+        "objects": 6
+      },
+      {
+        "id": "T01.030.C2",
+        "status": "geometry_generated",
+        "objects": 3
+      },
+      {
+        "id": "T01.030.C3",
+        "status": "blocked",
+        "error": "Unresolved adapter: T01.030.C3"
+      }
+    ],
+    "generated_components": 2,
+    "required_components": 3,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation",
+      "missing_resource_files",
+      "lighting_configuration",
+      "action_implementation"
+    ]
+  },
+  {
+    "id": "T01.031",
+    "components": [
+      {
+        "id": "T01.031.C1",
+        "status": "geometry_generated",
+        "objects": 1
+      },
+      {
+        "id": "T01.031.C2",
+        "status": "geometry_generated",
+        "objects": 1
+      },
+      {
+        "id": "T01.031.C3",
+        "status": "blocked",
+        "error": "Unresolved adapter: T01.031.C3"
+      }
+    ],
+    "generated_components": 2,
+    "required_components": 3,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation",
+      "missing_resource_files",
+      "lighting_configuration",
+      "action_implementation"
+    ]
+  },
+  {
+    "id": "T01.032",
+    "components": [
+      {
+        "id": "T01.032.C1",
+        "status": "geometry_generated",
+        "objects": 1
+      },
+      {
+        "id": "T01.032.C2",
+        "status": "geometry_generated",
+        "objects": 1
+      },
+      {
+        "id": "T01.032.C3",
+        "status": "geometry_generated",
+        "objects": 1
+      },
+      {
+        "id": "T01.032.C4",
+        "status": "geometry_generated",
+        "objects": 1
+      }
+    ],
+    "generated_components": 4,
+    "required_components": 4,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation",
+      "lighting_configuration"
+    ]
+  },
+  {
+    "id": "T01.033",
+    "components": [
+      {
+        "id": "T01.033.C1",
+        "status": "geometry_generated",
+        "objects": 1
+      },
+      {
+        "id": "T01.033.C2",
+        "status": "geometry_generated",
+        "objects": 2
+      }
+    ],
+    "generated_components": 2,
+    "required_components": 2,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation"
+    ]
+  },
+  {
+    "id": "T01.034",
+    "components": [
+      {
+        "id": "T01.034.C1",
+        "status": "geometry_generated",
+        "objects": 2
+      },
+      {
+        "id": "T01.034.C2",
+        "status": "geometry_generated",
+        "objects": 1
+      },
+      {
+        "id": "T01.034.C3",
+        "status": "geometry_generated",
+        "objects": 3
+      },
+      {
+        "id": "T01.034.C4",
+        "status": "geometry_generated",
+        "objects": 1
+      }
+    ],
+    "generated_components": 4,
+    "required_components": 4,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation"
+    ]
+  },
+  {
+    "id": "T01.035",
+    "components": [
+      {
+        "id": "T01.035.C1",
+        "status": "geometry_generated",
+        "objects": 1
+      },
+      {
+        "id": "T01.035.C2",
+        "status": "geometry_generated",
+        "objects": 1
+      },
+      {
+        "id": "T01.035.C3",
+        "status": "geometry_generated",
+        "objects": 1
+      }
+    ],
+    "generated_components": 3,
+    "required_components": 3,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation"
+    ]
+  },
+  {
+    "id": "T01.036",
+    "components": [
+      {
+        "id": "T01.036.C1",
+        "status": "blocked",
+        "error": "Unresolved adapter: T01.036.C1"
+      }
+    ],
+    "generated_components": 0,
+    "required_components": 1,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "blocked",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation",
+      "missing_resource_files"
+    ]
+  },
+  {
+    "id": "T01.037",
+    "components": [
+      {
+        "id": "T01.037.C1",
+        "status": "blocked",
+        "error": "Unresolved adapter: T01.037.C1"
+      }
+    ],
+    "generated_components": 0,
+    "required_components": 1,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "blocked",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation",
+      "missing_resource_files"
+    ]
+  },
+  {
+    "id": "T01.038",
+    "components": [
+      {
+        "id": "T01.038.C1",
+        "status": "blocked",
+        "error": "Unresolved adapter: T01.038.C1"
+      }
+    ],
+    "generated_components": 0,
+    "required_components": 1,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "blocked",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation",
+      "missing_resource_files"
+    ]
+  },
+  {
+    "id": "T01.039",
+    "components": [
+      {
+        "id": "T01.039.C1",
+        "status": "blocked",
+        "error": "Unresolved adapter: T01.039.C1"
+      }
+    ],
+    "generated_components": 0,
+    "required_components": 1,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "blocked",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation",
+      "missing_resource_files"
+    ]
+  },
+  {
+    "id": "T01.040",
+    "components": [
+      {
+        "id": "T01.040.C1",
+        "status": "blocked",
+        "error": "Unresolved adapter: T01.040.C1"
+      }
+    ],
+    "generated_components": 0,
+    "required_components": 1,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "blocked",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation",
+      "missing_resource_files"
+    ]
+  },
+  {
+    "id": "T01.041",
+    "components": [
+      {
+        "id": "T01.041.C1",
+        "status": "geometry_generated",
+        "objects": 1
+      },
+      {
+        "id": "T01.041.C2",
+        "status": "geometry_generated",
+        "objects": 7
+      },
+      {
+        "id": "T01.041.C3",
+        "status": "geometry_generated",
+        "objects": 7
+      },
+      {
+        "id": "T01.041.C4",
+        "status": "blocked",
+        "error": "Unresolved adapter: T01.041.C4"
+      }
+    ],
+    "generated_components": 3,
+    "required_components": 4,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation",
+      "missing_resource_files",
+      "action_implementation"
+    ]
+  },
+  {
+    "id": "T01.042",
+    "components": [
+      {
+        "id": "T01.042.C1",
+        "status": "geometry_generated",
+        "objects": 1
+      },
+      {
+        "id": "T01.042.C2",
+        "status": "geometry_generated",
+        "objects": 7
+      },
+      {
+        "id": "T01.042.C3",
+        "status": "geometry_generated",
+        "objects": 7
+      },
+      {
+        "id": "T01.042.C4",
+        "status": "blocked",
+        "error": "Unresolved adapter: T01.042.C4"
+      },
+      {
+        "id": "T01.042.C5",
+        "status": "blocked",
+        "error": "Unresolved adapter: T01.042.C5"
+      }
+    ],
+    "generated_components": 3,
+    "required_components": 5,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation",
+      "missing_resource_files",
+      "action_implementation"
+    ]
+  },
+  {
+    "id": "T01.043",
+    "components": [
+      {
+        "id": "T01.043.C1",
+        "status": "geometry_generated",
+        "objects": 1
+      },
+      {
+        "id": "T01.043.C2",
+        "status": "geometry_generated",
+        "objects": 7
+      },
+      {
+        "id": "T01.043.C3",
+        "status": "geometry_generated",
+        "objects": 7
+      }
+    ],
+    "generated_components": 3,
+    "required_components": 3,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation",
+      "action_implementation"
+    ]
+  },
+  {
+    "id": "T01.044",
+    "components": [
+      {
+        "id": "T01.044.C1",
+        "status": "blocked",
+        "error": "Unresolved adapter: T01.044.C1"
+      },
+      {
+        "id": "T01.044.C2",
+        "status": "geometry_generated",
+        "objects": 1
+      }
+    ],
+    "generated_components": 1,
+    "required_components": 2,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation",
+      "missing_resource_files",
+      "action_implementation"
+    ]
+  },
+  {
+    "id": "T01.045",
+    "components": [
+      {
+        "id": "T01.045.C1",
+        "status": "geometry_generated",
+        "objects": 3
+      },
+      {
+        "id": "T01.045.C2",
+        "status": "geometry_generated",
+        "objects": 5
+      }
+    ],
+    "generated_components": 2,
+    "required_components": 2,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation",
+      "action_implementation"
+    ]
+  },
+  {
+    "id": "T01.046",
+    "components": [
+      {
+        "id": "T01.046.C1",
+        "status": "geometry_generated",
+        "objects": 3
+      },
+      {
+        "id": "T01.046.C2",
+        "status": "geometry_generated",
+        "objects": 5
+      }
+    ],
+    "generated_components": 2,
+    "required_components": 2,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation",
+      "action_implementation"
+    ]
+  },
+  {
+    "id": "T01.047",
+    "components": [
+      {
+        "id": "T01.047.C1",
+        "status": "geometry_generated",
+        "objects": 3
+      }
+    ],
+    "generated_components": 1,
+    "required_components": 1,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation",
+      "action_implementation"
+    ]
+  },
+  {
+    "id": "T01.048",
+    "components": [
+      {
+        "id": "T01.048.C1",
+        "status": "geometry_generated",
+        "objects": 5
+      },
+      {
+        "id": "T01.048.C2",
+        "status": "geometry_generated",
+        "objects": 8
+      },
+      {
+        "id": "T01.048.C3",
+        "status": "blocked",
+        "error": "Unresolved adapter: T01.048.C3"
+      },
+      {
+        "id": "T01.048.C4",
+        "status": "geometry_generated",
+        "objects": 1
+      }
+    ],
+    "generated_components": 3,
+    "required_components": 4,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation",
+      "missing_resource_files",
+      "lighting_configuration",
+      "action_implementation"
+    ]
+  },
+  {
+    "id": "T01.049",
+    "components": [
+      {
+        "id": "T01.049.C1",
+        "status": "geometry_generated",
+        "objects": 5
+      },
+      {
+        "id": "T01.049.C2",
+        "status": "geometry_generated",
+        "objects": 3
+      },
+      {
+        "id": "T01.049.C3",
+        "status": "geometry_generated",
+        "objects": 24
+      }
+    ],
+    "generated_components": 3,
+    "required_components": 3,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation",
+      "lighting_configuration",
+      "action_implementation"
+    ]
+  },
+  {
+    "id": "T01.050",
+    "components": [
+      {
+        "id": "T01.050.C1",
+        "status": "geometry_generated",
+        "objects": 1
+      },
+      {
+        "id": "T01.050.C2",
+        "status": "geometry_generated",
+        "objects": 1
+      },
+      {
+        "id": "T01.050.C3",
+        "status": "geometry_generated",
+        "objects": 8
+      },
+      {
+        "id": "T01.050.C4",
+        "status": "blocked",
+        "error": "Unresolved adapter: T01.050.C4"
+      }
+    ],
+    "generated_components": 3,
+    "required_components": 4,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation",
+      "missing_resource_files",
+      "action_implementation"
+    ]
+  },
+  {
+    "id": "T01.051",
+    "components": [
+      {
+        "id": "T01.051.C1",
+        "status": "blocked",
+        "error": "Unresolved adapter: T01.051.C1"
+      },
+      {
+        "id": "T01.051.C2",
+        "status": "blocked",
+        "error": "Unresolved adapter: T01.051.C2"
+      }
+    ],
+    "generated_components": 0,
+    "required_components": 2,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "blocked",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation",
+      "missing_resource_files",
+      "action_implementation"
+    ]
+  },
+  {
+    "id": "T01.052",
+    "components": [
+      {
+        "id": "T01.052.C1",
+        "status": "geometry_generated",
+        "objects": 1
+      },
+      {
+        "id": "T01.052.C2",
+        "status": "geometry_generated",
+        "objects": 3
+      },
+      {
+        "id": "T01.052.C3",
+        "status": "geometry_generated",
+        "objects": 6
+      }
+    ],
+    "generated_components": 3,
+    "required_components": 3,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation"
+    ]
+  },
+  {
+    "id": "T01.053",
+    "components": [
+      {
+        "id": "T01.053.C1",
+        "status": "geometry_generated",
+        "objects": 7
+      },
+      {
+        "id": "T01.053.C2",
+        "status": "geometry_generated",
+        "objects": 1
+      },
+      {
+        "id": "T01.053.C3",
+        "status": "geometry_generated",
+        "objects": 4
+      }
+    ],
+    "generated_components": 3,
+    "required_components": 3,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation"
+    ]
+  },
+  {
+    "id": "T01.054",
+    "components": [
+      {
+        "id": "T01.054.C1",
+        "status": "geometry_generated",
+        "objects": 7
+      },
+      {
+        "id": "T01.054.C2",
+        "status": "geometry_generated",
+        "objects": 3
+      },
+      {
+        "id": "T01.054.C3",
+        "status": "geometry_generated",
+        "objects": 1
+      }
+    ],
+    "generated_components": 3,
+    "required_components": 3,
+    "production_approved": false,
+    "unity_verified": false,
+    "G0": "blocked",
+    "G1": "candidate_only",
+    "G2": "untested",
+    "G3": "untested",
+    "G4": "untested",
+    "blockers": [
+      "authored_material_validation",
+      "component_pivot_and_bounds_validation",
+      "collision_and_navigation_validation"
+    ]
+  }
+]

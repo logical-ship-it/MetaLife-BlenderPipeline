@@ -1,0 +1,29 @@
+{
+  "id": "T01.022",
+  "components": [
+    {
+      "id": "T01.022.C1",
+      "status": "geometry_generated",
+      "objects": 4
+    },
+    {
+      "id": "T01.022.C2",
+      "status": "geometry_generated",
+      "objects": 2
+    }
+  ],
+  "generated_components": 2,
+  "required_components": 2,
+  "production_approved": false,
+  "unity_verified": false,
+  "G0": "blocked",
+  "G1": "candidate_only",
+  "G2": "untested",
+  "G3": "untested",
+  "G4": "untested",
+  "blockers": [
+    "authored_material_validation",
+    "component_pivot_and_bounds_validation",
+    "collision_and_navigation_validation"
+  ]
+}

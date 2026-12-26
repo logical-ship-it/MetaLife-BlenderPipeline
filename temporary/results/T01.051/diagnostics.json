@@ -1,0 +1,31 @@
+{
+  "id": "T01.051",
+  "components": [
+    {
+      "id": "T01.051.C1",
+      "status": "blocked",
+      "error": "Unresolved adapter: T01.051.C1"
+    },
+    {
+      "id": "T01.051.C2",
+      "status": "blocked",
+      "error": "Unresolved adapter: T01.051.C2"
+    }
+  ],
+  "generated_components": 0,
+  "required_components": 2,
+  "production_approved": false,
+  "unity_verified": false,
+  "G0": "blocked",
+  "G1": "blocked",
+  "G2": "untested",
+  "G3": "untested",
+  "G4": "untested",
+  "blockers": [
+    "authored_material_validation",
+    "component_pivot_and_bounds_validation",
+    "collision_and_navigation_validation",
+    "missing_resource_files",
+    "action_implementation"
+  ]
+}

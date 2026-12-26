@@ -1,0 +1,49 @@
+{
+  "id": "T01.001",
+  "components": [
+    {
+      "id": "T01.001.C1",
+      "status": "geometry_generated",
+      "objects": 4
+    },
+    {
+      "id": "T01.001.C2",
+      "status": "geometry_generated",
+      "objects": 10
+    },
+    {
+      "id": "T01.001.C3",
+      "status": "geometry_generated",
+      "objects": 3
+    },
+    {
+      "id": "T01.001.C4",
+      "status": "geometry_generated",
+      "objects": 10
+    },
+    {
+      "id": "T01.001.C5",
+      "status": "geometry_generated",
+      "objects": 12
+    },
+    {
+      "id": "T01.001.C6",
+      "status": "geometry_generated",
+      "objects": 4
+    }
+  ],
+  "generated_components": 6,
+  "required_components": 6,
+  "production_approved": false,
+  "unity_verified": false,
+  "G0": "blocked",
+  "G1": "candidate_only",
+  "G2": "untested",
+  "G3": "untested",
+  "G4": "untested",
+  "blockers": [
+    "authored_material_validation",
+    "component_pivot_and_bounds_validation",
+    "collision_and_navigation_validation"
+  ]
+}
