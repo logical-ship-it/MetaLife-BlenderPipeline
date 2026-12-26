@@ -2,7 +2,7 @@
 """Fail-closed public development repository audit; never fetch private source or use secrets."""
 import hashlib,json,os,re,subprocess,sys
 from pathlib import Path
-ALLOW={".gitignore","README.md",".github/workflows/blender-development-smoke.yml","tools/public_security_audit.py","SECURITY.md"}
+ALLOW={"tools/manual_geometry.py",".gitignore","README.md",".github/workflows/blender-development-smoke.yml","tools/public_security_audit.py","SECURITY.md"}
 WORKFLOW=".github/workflows/blender-development-smoke.yml"
 PATTERNS={
     "credential_value":rb"(?:github_pat_[A-Za-z0-9_]{25,}|gh[pousr]_[A-Za-z0-9]{30,}|AKIA[A-Z0-9]{16}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----)",
