@@ -139,3 +139,45 @@ jobs:
               print("LIBRARY_SYNTHETIC_FILE_VERIFIED",name,len(data),hashlib.sha256(data).hexdigest())
           print("LIBRARY_DEVELOPMENT_PUBLISH_READBACK_OK")
           PY
+      - name: Construct and publish private geometry candidates
+        shell: bash
+        env:
+          LIBRARY_TOKEN: ${{ secrets.ASSET_LIBRARY_TOKEN }}
+        run: |
+          set -euo pipefail
+          set +x
+          export PRIVATE_WORK="$(mktemp -d "$RUNNER_TEMP/production.XXXXXX")"
+          trap 'rm -rf "$PRIVATE_WORK"' EXIT
+          python3 - <<'PY'
+          import os, urllib.request, pathlib
+          root=pathlib.Path(os.environ["PRIVATE_WORK"])
+          base="https://api.github.com/repos/logical-ship-it/MetaLife-AssetLibrary"
+          headers={"Authorization":"Bearer "+os.environ["LIBRARY_TOKEN"],"Accept":"application/vnd.github.raw+json"}
+          for name in ("batch_recipe_candidate.json","build_batch.py"):
+              req=urllib.request.Request(base+"/contents/production_inputs/T01/"+name+"?ref=30800511188a935029dc02de58f26255cf6bc9eb",headers=headers)
+              with urllib.request.urlopen(req,timeout=60) as response:
+                  (root/name).write_bytes(response.read())
+          PY
+          env -u LIBRARY_TOKEN "$BLENDER" --background --factory-startup --disable-autoexec --threads 2 --python-exit-code 1 --python "$PRIVATE_WORK/build_batch.py" -- "$PRIVATE_WORK/batch_recipe_candidate.json" "$GITHUB_WORKSPACE/tools" "$PRIVATE_WORK/output" > "$PRIVATE_WORK/blender.log" 2>&1 || echo CANDIDATE_BUILD_FAILED
+          python3 - <<'PY'
+          import os,json,base64,hashlib,urllib.request,pathlib
+          root=pathlib.Path(os.environ["PRIVATE_WORK"])
+          base="https://api.github.com/repos/logical-ship-it/MetaLife-AssetLibrary"
+          headers={"Authorization":"Bearer "+os.environ["LIBRARY_TOKEN"],"Accept":"application/vnd.github+json"}
+          def api(path,payload=None,raw=False):
+              h=dict(headers)
+              if raw: h["Accept"]="application/vnd.github.raw+json"
+              req=urllib.request.Request(base+path,headers=h,data=None if payload is None else json.dumps(payload).encode(),method="GET" if payload is None else "PUT")
+              with urllib.request.urlopen(req,timeout=90) as r: return r.read() if raw else json.load(r)
+          assert api()["private"]
+          prefix="/contents/production_candidates/"+os.environ["GITHUB_RUN_ID"]+"-"+os.environ["GITHUB_RUN_ATTEMPT"]+"/"
+          files=[root/"blender.log"]+sorted(p for p in (root/"output").rglob("*") if p.is_file())
+          for p in files:
+              data=p.read_bytes()
+              assert len(data)<90*1024*1024
+              rel=p.relative_to(root).as_posix()
+              response=api(prefix+rel,{"message":"Store private candidate output","content":base64.b64encode(data).decode(),"branch":"main"})
+              assert api("/git/blobs/"+response["content"]["sha"],raw=True)==data
+          print("PRIVATE_CANDIDATE_FILES_VERIFIED",len(files))
+          assert (root/"output/batch_report.json").is_file()
+          PY

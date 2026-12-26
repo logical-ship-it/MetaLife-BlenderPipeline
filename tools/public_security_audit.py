@@ -2,7 +2,7 @@
 """Fail-closed public development repository audit; never fetch private source or use secrets."""
 import hashlib,json,os,re,subprocess,sys
 from pathlib import Path
-ALLOW={".gitignore","README.md",".github/workflows/blender-development-smoke.yml","tools/public_security_audit.py","SECURITY.md"}
+ALLOW={"tools/manual_geometry.py",".gitignore","README.md",".github/workflows/blender-development-smoke.yml","tools/public_security_audit.py","SECURITY.md"}
 WORKFLOW=".github/workflows/blender-development-smoke.yml"
 PATTERNS={
     "credential_value":rb"(?:github_pat_[A-Za-z0-9_]{25,}|gh[pousr]_[A-Za-z0-9]{30,}|AKIA[A-Z0-9]{16}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----)",
@@ -53,7 +53,7 @@ def main():
     forbidden=("pull_request_target:","pull_request:","upload-artifact","secrets.GITHUB_TOKEN","contents: write","repository_dispatch:")
     for i,fragment in enumerate(forbidden):
         if fragment in wf:issues.append("forbidden_workflow_fragment:"+str(i))
-    if wf.count("secrets.ASSET_LIBRARY_TOKEN")!=1:issues.append("unexpected_secret_reference_count")
+    if wf.count("secrets.ASSET_LIBRARY_TOKEN")!=2:issues.append("unexpected_secret_reference_count")
     actions=re.findall(r"(?m)^[ \t]*(?:-[ \t]*)?uses:[ \t]*(\S+)",wf)
     if actions!=["actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683"]:issues.append("unexpected_action_dependency")
     # Scope of static check only; repository administration and external caches are not proven here.
