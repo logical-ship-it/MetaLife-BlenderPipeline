@@ -174,7 +174,7 @@ def mesh_component(name, vertices, faces, mat=None):
 def build_component(name, specification, materials):
     """Build an independent component from explicit operations; fail closed."""
     import inspect
-    constructors={f.__name__:f for f in (box,beam,card,surface,cylinder,gable_roof,plank_deck,rope_curve,tapered_segment,lathe,crossed_cards,mesh_component)}
+    constructors={f.__name__:f for f in (box,beam,card,surface,cylinder,gable_roof,plank_deck,rope_curve,tapered_segment,lathe,crossed_cards,mesh_component,irregular_rock,wheel)}
     if specification.get("adapter_spec"):
         raise ValueError("Unresolved adapter: "+name)
     params=specification.get("geometry_parameters")
@@ -231,3 +231,51 @@ def sprite_sequence(name, image_paths, width, height, fps, loop=True):
     obj["sequence_frames"]=len(image_paths)
     obj["sequence_requires_contiguous_filenames"]=True
     return obj
+
+
+def irregular_rock(name, center, size, seed, mat=None):
+    import random
+    if min(size)<=0: raise ValueError("invalid rock size")
+    rng=random.Random(seed)
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=1,location=center)
+    o=bpy.context.object
+    o.name=name
+    for v in o.data.vertices:
+        f=rng.uniform(.78,1.12)
+        for i in range(3): v.co[i]*=size[i]*.5*f
+    o.data.update()
+    if mat: o.data.materials.append(mat)
+    return o
+
+def wheel(name, center, radius, width, spokes, mat=None):
+    if min(radius,width)<=0 or spokes<3: raise ValueError("invalid wheel")
+    x,y,z=center
+    pts=[(x+radius*math.cos(2*math.pi*i/48),y,z+radius*math.sin(2*math.pi*i/48)) for i in range(49)]
+    result=[rope_curve(name+"_rim",pts,width*.45,mat)]
+    result.append(beam(name+"_hub",(x,y-width,z),(x,y+width,z),width*1.5,width*1.5,mat))
+    for i in range(spokes):
+        t=2*math.pi*i/spokes
+        result.append(beam(name+"_spoke_"+str(i),(x,y,z),(x+radius*math.cos(t),y,z+radius*math.sin(t)),width*.45,width*.45,mat))
+    return result
+
+def pbr_image_material(name, maps, roughness=.8):
+    import os
+    required={"base_color","normal","roughness"}
+    if not required.issubset(maps) or any(not os.path.isfile(p) for p in maps.values()):
+        raise ValueError("Missing authored PBR maps")
+    m=material(name,(1,1,1,1),roughness)
+    nodes=m.node_tree.nodes
+    links=m.node_tree.links
+    p=nodes.get("Principled BSDF")
+    for key,path in maps.items():
+        t=nodes.new("ShaderNodeTexImage")
+        t.label=key
+        t.image=bpy.data.images.load(path,check_existing=False)
+        t.image.colorspace_settings.name="sRGB" if key=="base_color" else "Non-Color"
+        if key=="normal":
+            n=nodes.new("ShaderNodeNormalMap")
+            links.new(t.outputs["Color"],n.inputs["Color"])
+            links.new(n.outputs["Normal"],p.inputs["Normal"])
+        elif key in {"base_color","roughness","metallic"}:
+            links.new(t.outputs["Color"],p.inputs[{"base_color":"Base Color","roughness":"Roughness","metallic":"Metallic"}[key]])
+    return m
