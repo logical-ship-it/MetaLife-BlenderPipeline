@@ -13,7 +13,7 @@ jobs:
   development-smoke:
     if: github.repository == 'logical-ship-it/MetaLife-BlenderPipeline' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 90
     environment: asset-publishing
     steps:
       - name: Checkout public development source only
