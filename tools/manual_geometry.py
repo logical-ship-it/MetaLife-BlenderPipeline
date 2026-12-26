@@ -58,3 +58,59 @@ def surface(name, width, depth, mat=None):
     bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
     if mat: o.data.materials.append(mat)
     return o
+
+
+def cylinder(name, center, radius, depth, mat=None, vertices=24):
+    if min(radius,depth)<=0 or vertices<3: raise ValueError("invalid cylinder")
+    bpy.ops.mesh.primitive_cylinder_add(vertices=vertices,radius=radius,depth=depth,location=center)
+    o=bpy.context.object
+    o.name=name
+    if mat: o.data.materials.append(mat)
+    return o
+
+def gable_roof(name, center, width, depth, rise, mat=None):
+    if min(width,depth,rise)<=0: raise ValueError("invalid roof")
+    w,d=width/2,depth/2
+    verts=[(-w,-d,0),(w,-d,0),(0,-d,rise),(-w,d,0),(w,d,0),(0,d,rise)]
+    faces=[(0,2,1),(3,4,5),(0,1,4,3),(0,3,5,2),(1,2,5,4)]
+    mesh=bpy.data.meshes.new(name)
+    mesh.from_pydata(verts,[],faces)
+    mesh.update()
+    o=bpy.data.objects.new(name,mesh)
+    bpy.context.collection.objects.link(o)
+    o.location=center
+    if mat: mesh.materials.append(mat)
+    return o
+
+def plank_deck(name, center, width, length, thickness, count, gap, mat=None):
+    if count<1 or min(width,length,thickness)<=0 or gap<0: raise ValueError("invalid deck")
+    pitch=length/count
+    if gap>=pitch: raise ValueError("gap exceeds pitch")
+    x,y,z=center
+    return [box(f"{name}_{i:03d}",(x,y-length/2+(i+0.5)*pitch,z),(width,pitch-gap,thickness),mat,0.01) for i in range(count)]
+
+def rope_curve(name, points, radius, mat=None):
+    if len(points)<2 or radius<=0: raise ValueError("invalid curve")
+    c=bpy.data.curves.new(name,"CURVE")
+    c.dimensions="3D"
+    c.bevel_depth=radius
+    c.bevel_resolution=3
+    s=c.splines.new("POLY")
+    s.points.add(len(points)-1)
+    for p,xyz in zip(s.points,points): p.co=(*xyz,1)
+    o=bpy.data.objects.new(name,c)
+    bpy.context.collection.objects.link(o)
+    if mat: c.materials.append(mat)
+    return o
+
+def textured_material(name, image_path, roughness=0.8, alpha=False):
+    m=material(name,(1,1,1,1),roughness)
+    nodes=m.node_tree.nodes
+    p=nodes.get("Principled BSDF")
+    t=nodes.new("ShaderNodeTexImage")
+    t.image=bpy.data.images.load(image_path,check_existing=True)
+    m.node_tree.links.new(t.outputs["Color"],p.inputs["Base Color"])
+    if alpha:
+        m.node_tree.links.new(t.outputs["Alpha"],p.inputs["Alpha"])
+        m.surface_render_method="DITHERED"
+    return m
