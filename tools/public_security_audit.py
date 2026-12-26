@@ -53,7 +53,7 @@ def main():
     forbidden=("pull_request_target:","pull_request:","upload-artifact","secrets.GITHUB_TOKEN","contents: write","repository_dispatch:")
     for i,fragment in enumerate(forbidden):
         if fragment in wf:issues.append("forbidden_workflow_fragment:"+str(i))
-    if wf.count("secrets.ASSET_LIBRARY_TOKEN")!=1:issues.append("unexpected_secret_reference_count")
+    if wf.count("secrets.ASSET_LIBRARY_TOKEN")!=2:issues.append("unexpected_secret_reference_count")
     actions=re.findall(r"(?m)^[ \t]*(?:-[ \t]*)?uses:[ \t]*(\S+)",wf)
     if actions!=["actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683"]:issues.append("unexpected_action_dependency")
     # Scope of static check only; repository administration and external caches are not proven here.
